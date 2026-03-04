@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body{
+    height:100%;
+    font-family:'Press Start 2P', cursive;
+    overflow:hidden;
+    color:white;
+}
+.title{
+    font-size:16px;
+    margin-bottom:30px;
+    color:#00ff66;
+    text-shadow: 
+        0 0 5px #00ff66,
+        0 0 10px #00ff66,
+        0 0 20px #00ff66;
+    animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse{
+    from{
+        text-shadow:
+        0 0 5px #00ff66,
+        0 0 10px #00ff66;
+    }
+    to{
+        text-shadow:
+        0 0 10px #00ff66,
+        0 0 20px #00ff66,
+        0 0 30px #00ff66;
+    }
+}
+/* VIDEO BACKGROUND */
+.video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: black; /* fallback */
+}
+
+/* LIGHT OVERLAY (so text readable but transparent) */
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.35);
+    z-index:-1;
+}
+
+/* Pages */
+.page{
+    display:none;
+    height:100vh;
+    width:100%;
+    padding:40px;
+    text-align:center;
+    overflow-y:auto;
+}
+
+.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Letter Box */
+.letter{
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(8px);
+    padding:40px;
+    border:3px solid #00ff66;
+    box-shadow:0 0 25px #00ff66;
+    max-width:800px;
+    line-height:1.8;
+    font-size:12px;
+}
+
+/* Buttons */
+button{
+    margin-top:30px;
+    padding:15px 25px;
+    border:none;
+    background:#00ff66;
+    color:black;
+    font-family:'Press Start 2P';
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00ccff;
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(0,0,0,0.9);
+    padding:40px;
+    border:3px solid pink;
+    display:none;
+    text-align:center;
+    font-size:16px;
+    z-index:1000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- YOUR MP4 VIDEO -->
+<div class="video-container">
+    <video autoplay muted loop playsinline>
+        <source src="background.mp4" type="video/mp4">
+    </video>
+</div>
+<div class="overlay"></div>
+
+<!-- MUSIC (will start on first click) -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <div class="letter">
+        <h1 class="title">
+If I Don’t Say This Now, I Never Will
+</h1>
+<p>
+I don’t even know when it happened, but I’ve fallen for you in the softest way.
+Somewhere along the way, I became deeply attached to you. I can’t even explain why — I just know that I care about you more than I ever expected to.
+
+I worry about you. I think about you. I just want to see you happy — that’s it. Your smile matters to me in a way that’s hard to put into words. I want to give you everything I possibly can, and whenever I have to say no to you, it genuinely makes me feel bad. I never want to be the reason you feel upset.
+
+My ego means nothing when it comes to you. I could say sorry a thousand times if it means we stay okay… if it means we stay together.
+
+I know trusting someone again isn’t easy. And I understand that. So I’m willing to wait — however long it takes — for you to feel safe with me.
+
+Whenever I spend time with you, I feel happy. It’s simple. It’s peaceful. Even when you give me those puzzle-like hints and I act confused… I do see them. I just get insecure sometimes and wonder why someone like you would ever choose me.
+
+But I don’t want to live with regret. I don’t want to stay silent and wonder “what if.” So I’m choosing honesty. I’m choosing to tell you how I truly feel.
+
+And when you call me “kiddo”… it feels special. Like only you have the right to say that. Because you’re important to me. You’re not just someone in my life — you’re my priority.
+</p>
+        
+    </div>
+    <button onclick="nextPage(2)">Next ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Click the button 👀</h1>
+    <button onclick="showPopup()">Open Message</button>
+    <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<div class="popup" id="popup">
+    TAKE THE DANG HINT YOU LOSER I LIKE YOU 😭❤️
+    <br><br>
+    <button onclick="closePopup()">Okay 😭</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <div class="letter">
+        <h2>So here it is...</h2>
+        <br><br>
+        <p>
+I like you. Not casually. Not temporarily.
+I like you in the way that makes my heart feel calm and chaotic at the same time.
+
+So this is me choosing you.
+
+Will you choose me too? ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+/* Allow music after first interaction */
+document.body.addEventListener("click", function(){
+    music.play();
+}, { once:true });
+
+function nextPage(pageNumber){
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+    document.getElementById("page"+pageNumber).classList.add("active");
+}
+
+function showPopup(){
+    document.getElementById("popup").style.display="block";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
